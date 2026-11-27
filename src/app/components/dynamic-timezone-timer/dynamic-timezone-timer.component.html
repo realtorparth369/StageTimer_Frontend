@@ -1,0 +1,25 @@
+<div  *ngFor="let timer of timers; let i = index">
+    <label for="startDateTime">Start Date and Time:</label>
+    <input type="datetime-local" id="startDateTime" [(ngModel)]="timer.startDateTime">
+    
+    <label for="endDateTime">End Date and Time:</label>
+    <input type="datetime-local" id="endDateTime" [(ngModel)]="timer.endDateTime">
+  
+    <p  [ngStyle]="{'color': timer.color, 'display': timer.hide}" [ngClass]="{'blinking': timer.isBlinking}" *ngIf="timer.timeRemaining">{{ timer.timeRemaining }}</p>
+    
+    <button (click)="StartTimer(timer)">Start Timer</button>
+    <!-- <button (click)="scheduleTimer()">Schedule</button> -->
+    <button (click)="scheduleTimer(timer)">Schedule</button>
+    <button (click)="pauseTimer(timer)" [disabled]="timer.paused">Pause Timer</button>
+    <button (click)="resumeTimer(timer)" [disabled]="!timer.paused">Resume Timer</button>
+    <button (click)="resetTimer(timer)">Reset Timer</button>
+    <button (click)="linking(i, timer)"  *ngIf="!timer.link" >Link</button>
+    <button (click)="unlinking(i ,timer)" *ngIf="timer.link">UnLink</button>
+
+    <button (click)="startBlinkFor5Seconds(timer)" *ngIf="!timer.isBlinking">Flash</button>
+    <!-- <button (click)="flashTimer()" *ngIf="!isBlinking">Flash</button> -->
+    <button (click)="unflashTimer()" *ngIf="timer.isBlinking">Unflash</button>
+    <button (click)="deleteTimer(i)">Delete Timer</button>
+    <hr>
+  </div>
+  <button (click)="addTimer()">+ Add Timer</button>

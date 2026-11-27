@@ -1,0 +1,62 @@
+<!-- <div>
+    <p>Start Time: {{ startTime | date:'shortTime' }}</p>
+    <p>End Time: {{ endTime | date:'shortTime' }}</p>
+    <p>Date: {{ startTime | date:'shortDate' }}</p>
+    <div [ngStyle]="{'color': color}">
+      {{ formatTime(remainingTime) }}
+    </div>
+    <button (click)="startTimer()">Start Timer</button>
+    <button (click)="pauseTimer()">Pause Timer</button>
+    <button (click)="resetTimer()">Reset Timer</button>
+  </div>
+   -->
+
+   <!-- <div>
+    <label for="startDateTime">Start Date and Time:</label>
+    <input type="datetime-local" id="startDateTime" [(ngModel)]="startDateTime">
+    
+    <label for="endDateTime">End Date and Time:</label>
+    <input type="datetime-local" id="endDateTime" [(ngModel)]="endDateTime">
+  
+    <button (click)="calculateTimeDifference()">Calculate</button>
+  
+    <p *ngIf="timeRemaining">{{ timeRemaining }}</p>
+  </div> -->
+ 
+  
+  <!-- <div>
+    <label for="startDateTime">Start Date and Time:</label>
+    <input type="datetime-local" id="startDateTime" [(ngModel)]="startDateTime">
+    
+    <label for="endDateTime">End Date and Time:</label>
+    <input type="datetime-local" id="endDateTime" [(ngModel)]="endDateTime">
+  
+    <p *ngIf="timeRemaining">{{ timeRemaining }}</p>
+    
+    <button (click)="calculateTimeDifference()">Calculate Remaining Time</button>
+    <button (click)="startTimer()">Start Timer</button>
+    <button (click)="startScheduleTimer()">Schedule Start Timer</button>
+    <button (click)="pauseTimer()">Pause Timer</button>
+
+    <button (click)="resetTimer()">Reset Timer</button>
+
+  </div> -->
+  
+  <div>
+    <label for="startDateTime">Start Date and Time:</label>
+    <input type="datetime-local" id="startDateTime" [(ngModel)]="startDateTime">
+    
+    <label for="endDateTime">End Date and Time:</label>
+    <input type="datetime-local" id="endDateTime" [(ngModel)]="endDateTime">
+  
+    <p  [ngStyle]="{'color': color, 'display': blackoutshow}" [ngClass]="{'blinking': isBlinking}" *ngIf="timeRemaining">{{ timeRemaining }}</p>
+    
+    <button (click)="manualStartTimer()">Manual Start</button>
+    <button (click)="scheduleTimer()">Schedule</button>
+    <button (click)="pauseTimer()" [disabled]="!timerInterval">Pause Timer</button>
+    <button (click)="resumeTimer()" [disabled]="!paused">Resume Timer</button>
+    <button (click)="resetTimer()">Reset Timer</button>
+  </div>
+  
+  
+  

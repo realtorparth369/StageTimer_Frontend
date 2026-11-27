@@ -1,0 +1,77 @@
+<!-- <textarea [(ngModel)]="message"
+          [ngStyle]="getStyle()"
+          placeholder="Type your message here">
+</textarea>
+<div>
+  <label>Text Color:</label>
+  <select [(ngModel)]="textColor">
+    <option value="white">White</option>
+    <option value="green">Green</option>
+    <option value="red">Red</option>
+  </select>
+</div>
+<div>
+  <input type="checkbox" [(ngModel)]="isBold"> Bold
+</div>
+<div>
+  <input type="checkbox" [(ngModel)]="isUppercase"> Uppercase
+</div> -->
+
+
+<div *ngFor="let messageBox of messageBoxes; let i = index" class="message-box">
+  <textarea [(ngModel)]="messageBoxes[i].message" placeholder="Type your message here"
+    [ngStyle]="getStyle(messageBox)"></textarea>
+  <div>
+    <label>Text Color:</label>
+    <select [(ngModel)]="messageBoxes[i].textColor">
+      <option value="white">White</option>
+      <option value="green">Green</option>
+      <option value="red">Red</option>
+    </select>
+  </div>
+  <div class="check">
+    <!-- || checkboxValueBold -->
+    <input type="checkbox" (change)="onChangeBold($event, index)" [(ngModel)]="messageBoxes[i].isBold"> Bold
+  </div>
+  <div class="check">
+    <!-- || checkboxValueUpperCase -->
+    <input type="checkbox" (change)="onChangeUppercase($event, index)" [(ngModel)]="messageBoxes[i].isUppercase">
+    Uppercase
+  </div>
+
+  <button (click)="show(i)">Show</button>
+  <button (click)="removeMessageBox(i)">Delete</button>
+  <button (click)="flashonMessage(i)">Flash</button>
+</div>
+
+<button (click)="addMessageBox()">Add Message</button>
+<button (click)="blackout()" *ngIf="!blackoutbuttonshow">Blackout</button>
+<button (click)="unblackout()" *ngIf="blackoutbuttonshow" style="background-color: red; color: white">Blackout</button>
+
+
+
+<hr>
+
+<!-- <div> -->
+<div>
+  <input type="number" [(ngModel)]="hours" placeholder="Hour">
+  <input type="number" [(ngModel)]="minute" placeholder="Minute">
+  <input type="number" [(ngModel)]="second" placeholder="Second">
+  <!-- <input type="number" [(ngModel)]="timerDuration" placeholder="Enter duration in seconds"> -->
+  <button (click)="startTimer()" [disabled]="timerRunning">Start Timer</button>
+  <button (click)="pauseTimer()" [disabled]="!timerRunning">Pause Timer</button>
+  <button (click)="resumeTimer()" [disabled]="timerRunning">Resume Timer</button>
+  <button (click)="resetTimer()">Reset Timer</button>
+  <button (click)="startBlinkFor5Seconds()" *ngIf="!isBlinking">Flash</button>
+  <!-- <button (click)="flashTimer()" *ngIf="!isBlinking">Flash</button> -->
+  <button (click)="unflashTimer()" *ngIf="isBlinking">Unflash</button>
+</div>
+<div [ngStyle]="{'color': color, 'display': blackoutshow}" [ngClass]="{'blinking': isBlinking}">
+  <h2>{{ formatTime(remainingTime) }}</h2>
+</div>
+<h3 *ngIf="showMessage" [ngClass]="{'blinking': isBlinkingMessage}"
+  [ngStyle]="{'color': customMessageColor , 'font-weight': customMessageBold , 'text-transform': customMessageUppercase, 'display': blackoutshow}">
+  {{customMessage}}</h3>
+<!-- </div> -->
+<!-- <button>+ Add Timer</button> -->
+<!-- <h1 *ngIf="showMessage"  [ngClass]="{'blinking': isBlinkingMessage}" [ngStyle]="{'color': customMessageColor , 'font-weight': customMessageBold , 'text-transform': customMessageUppercase, 'display': blackoutshow}">{{customMessage}}</h1> -->

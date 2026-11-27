@@ -1,0 +1,32 @@
+p{
+    color: white;
+}
+label{
+    color: white;
+}
+
+  
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+.blinking {
+  animation: blink 0.5s infinite;
+}
+
+.progress {
+  height: 20px;
+  margin-bottom: 20px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  overflow: hidden; /* Ensure smooth transition doesn't overflow */
+}
+
+.progress-bar {
+  background-color: #007bff;
+  height: 100%;
+  transition: width 0.5s ease-in-out; /* Smooth transition */
+  width: 100%; /* Initially start from full width */
+}
+

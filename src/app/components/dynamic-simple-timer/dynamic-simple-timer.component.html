@@ -1,0 +1,154 @@
+<!-- <textarea [(ngModel)]="message"
+          [ngStyle]="getStyle()"
+          placeholder="Type your message here">
+</textarea>
+<div>
+  <label>Text Color:</label>
+  <select [(ngModel)]="textColor">
+    <option value="white">White</option>
+    <option value="green">Green</option>
+    <option value="red">Red</option>
+  </select>
+</div>
+<div>
+  <input type="checkbox" [(ngModel)]="isBold"> Bold
+</div>
+<div>
+  <input type="checkbox" [(ngModel)]="isUppercase"> Uppercase
+</div> -->
+
+
+<!-- IMPORTANT -->
+
+<div *ngFor="let messageBox of messageBoxes; let i = index" class="message-box">
+  <textarea [(ngModel)]="messageBoxes[i].message" placeholder="Type your message here"
+    [ngStyle]="getStyle(messageBox)"></textarea>
+  <div>
+    <label>Text Color:</label>
+    <select [(ngModel)]="messageBoxes[i].textColor">
+      <option value="white">White</option>
+      <option value="green">Green</option>
+      <option value="red">Red</option>
+    </select>
+  </div>
+  <div class="check">
+    <input type="checkbox" (change)="onChangeBold($event, index)" [(ngModel)]="messageBoxes[i].isBold"> Bold
+  </div>
+  <div class="check">
+    <input type="checkbox" (change)="onChangeUppercase($event, index)" [(ngModel)]="messageBoxes[i].isUppercase">
+    Uppercase
+  </div>
+
+  <button (click)="show(i)">Show</button>
+  <button (click)="removeMessageBox(i)">Delete</button>
+  <button (click)="flashonMessage(i)">Flash</button>
+</div>
+
+<button (click)="addMessageBox()">Add Message</button>
+<button (click)="blackout()" *ngIf="!blackoutbuttonshow">Blackout</button>
+<button (click)="unblackout()" *ngIf="blackoutbuttonshow" style="background-color: red; color: white">Blackout</button>
+
+
+<br>
+
+<select [(ngModel)]="selectedTimezone" (change)="updateTime()">
+  <option *ngFor="let zone of timezones" [value]="zone">{{ zone }}</option>
+</select>
+<div>
+  <h3 style="color: white;">Current Time: {{ currentTime }}</h3>
+</div>
+
+
+<hr>
+
+<H2>Simple Timer</H2>
+
+<div *ngFor="let timer of timers; let i = index">
+  <div>
+    <input type="number" [(ngModel)]="timer.hours" placeholder="Hour">
+    <input type="number" [(ngModel)]="timer.minute" placeholder="Minute">
+    <input type="number" [(ngModel)]="timer.second" placeholder="Second">
+    <!-- <input type="number" [(ngModel)]="timerDuration" placeholder="Enter duration in seconds"> -->
+    <button (click)="startTimer(timer)" [disabled]="timer.timerRunning">Start Timer</button>
+    <button (click)="pauseTimer(timer)" [disabled]="!timer.timerRunning">Pause Timer</button>
+    <button (click)="resumeTimer(timer)" [disabled]="timer.timerRunning">Resume Timer</button>
+    <button (click)="resetTimer(timer)">Reset Timer</button>
+    <button (click)="linking(i, timer)" *ngIf="!timer.link">Link</button>
+    <button (click)="unlinking(i ,timer)" *ngIf="timer.link">UnLink</button>
+
+    <button (click)="startBlinkFor5Seconds(timer)" *ngIf="!timer.isBlinking">Flash</button>
+    <!-- <button (click)="flashTimer()" *ngIf="!isBlinking">Flash</button> -->
+    <button (click)="unflashTimer()" *ngIf="timer.isBlinking">Unflash</button>
+    <button (click)="deleteTimer()">- Delete Timer</button>
+
+  </div>
+  <div [ngStyle]="{'color': timer.color, 'display': timer.blackoutshow}" [ngClass]="{'blinking': timer.isBlinking}">
+    <h2>{{ formatTime(timer.remainingTime) }}</h2>
+  </div>
+  <h3 *ngIf="showMessage" [ngClass]="{'blinking': timer.isBlinkingMessage}"
+    [ngStyle]="{'color': timer.customMessageColor , 'font-weight': timer.customMessageBold , 'text-transform': timer.customMessageUppercase, 'display': timer.blackoutshow}">
+    {{customMessage}}</h3>
+</div>
+<button (click)="addTimer()">+ Add Timer</button>
+
+<h1 *ngIf="showMessage" [ngClass]="{'blinking': isBlinkingMessage}"
+  [ngStyle]="{'color': customMessageColor , 'font-weight': customMessageBold , 'text-transform': customMessageUppercase, 'display': blackoutshow}">
+  {{customMessage}}</h1>
+
+
+<hr>
+<h2>Date Time Timer</h2>
+
+<div *ngFor="let timer of timers2; let i = index">
+  <label for="startDateTime">Start Date and Time:</label>
+  <input type="datetime-local" id="startDateTime" [(ngModel)]="timer.startDateTime">
+
+  <label for="endDateTime">End Date and Time:</label>
+  <input type="datetime-local" id="endDateTime" [(ngModel)]="timer.endDateTime">
+
+  <p [ngStyle]="{'color': timer.color, 'display': timer.hide}" [ngClass]="{'blinking': timer.isBlinking}"
+    *ngIf="timer.timeRemaining">{{ timer.timeRemaining }}</p>
+
+  <button (click)="StartTimer2(timer)">Start Timer</button>
+  <!-- <button (click)="scheduleTimer()">Schedule</button> -->
+  <button (click)="scheduleTimer(timer)">Schedule</button>
+  <button (click)="pauseTimer2(timer)" [disabled]="timer.paused">Pause Timer</button>
+  <button (click)="resumeTimer2(timer)" [disabled]="!timer.paused">Resume Timer</button>
+  <button (click)="resetTimer2(timer)">Reset Timer</button>
+  <button (click)="linking2(i, timer)" *ngIf="!timer.link">Link</button>
+  <button (click)="unlinking2(i ,timer)" *ngIf="timer.link">UnLink</button>
+
+  <button (click)="startBlinkFor5Seconds(timer)" *ngIf="!timer.isBlinking">Flash</button>
+  <!-- <button (click)="flashTimer()" *ngIf="!isBlinking">Flash</button> -->
+  <button (click)="unflashTimer()" *ngIf="timer.isBlinking">Unflash</button>
+  <button (click)="deleteTimer2(i)">Delete Timer</button>
+  <hr>
+</div>
+<button (click)="addTimerDateTime()">+ Add Timer</button>
+
+<hr>
+<h2>DateTime to Simple Duration</h2>
+
+<div *ngFor="let timer of timers3; let i = index">
+  <label for="start">Start Time:</label>
+  <input type="datetime-local" id="start" [(ngModel)]="timer.startTime">
+
+  <label for="duration-hours">Duration (HH:MM:SS):</label>
+  <input type="number" id="duration-hours" [(ngModel)]="timer.durationHours" placeholder="Hours">
+  <input type="number" id="duration-minutes" [(ngModel)]="timer.durationMinutes" placeholder="Minutes">
+  <input type="number" id="duration-seconds" [(ngModel)]="timer.durationSeconds" placeholder="Seconds">
+
+  <button (click)="startTimer3(timer)">Start Timer</button>
+  <button (click)="scheduleTimer3(timer)">Schedule Timer</button>
+  <button (click)="pauseTimer3(timer)" [disabled]="!timer.timerRunning">Pause Timer</button>
+  <button (click)="resumeTimer3(timer)" [disabled]="timer.timerRunning">Resume Timer</button>
+  <button (click)="resetTimer3(timer)">Reset Timer</button>
+  <button (click)="linking3(i, timer)" *ngIf="!timer.link">Link</button>
+  <button (click)="unlinking3(i ,timer)" *ngIf="timer.link">UnLink</button>
+  <button (click)="deleteTimer3(i)">Delete Timer</button>
+
+  <h2 [ngStyle]="{'color': timer.timerStyle}">
+    {{ formatTime3(timer.remainingTime) }}
+  </h2>
+</div>
+<button (click)="addTimer3()">+ Add Timer</button>

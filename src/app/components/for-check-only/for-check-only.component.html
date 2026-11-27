@@ -1,0 +1,45 @@
+<!-- <div *ngFor="let timer of timers; let i = index">
+    <label for="startDateTime">Start Date and Time:</label>
+    <input type="datetime-local" id="startDateTime" [(ngModel)]="timer.startDateTime">
+    
+    <label for="endDateTime">End Date and Time:</label>
+    <input type="datetime-local" id="endDateTime" [(ngModel)]="timer.endDateTime">
+  
+    <p *ngIf="timer.timeRemaining">{{ timer.timeRemaining }}</p>
+    
+    <button (click)="manualStartTimer(i)">Manual Start</button>
+    <button (click)="scheduleTimer(i)">Schedule</button>
+    <button (click)="pauseTimer(i)" [disabled]="!timer.timerInterval">Pause Timer</button>
+    <button (click)="resumeTimer(i)" [disabled]="!timer.paused">Resume Timer</button>
+    <button (click)="resetTimer(i)">Reset Timer</button>
+    <button (click)="deleteTimer(i)">Delete Timer</button>
+  </div>
+  <button (click)="addTimer()">+</button>
+   -->
+
+
+
+   <div *ngFor="let timer of timers; let i = index">
+    <label for="startDateTime">Start Date and Time:</label>
+    <input type="datetime-local" id="startDateTime" [(ngModel)]="timer.startDateTime">
+    
+    <label for="endDateTime">End Date and Time:</label>
+    <input type="datetime-local" id="endDateTime" [(ngModel)]="timer.endDateTime">
+  
+    <p *ngIf="timer.timeRemaining">{{ timer.timeRemaining }}</p>
+    
+    <!-- Duration bar -->
+    <!-- <div class="progress">
+      <div class="duration-text">{{ getDurationText(timer) }}</div>
+      <div class="progress-bar" [style.width.%]="getRemainingPercentage(timer)"></div>
+      <div class="duration-text total-duration">{{ getTotalDurationText(timer) }}</div>
+    </div>
+     -->
+    <button (click)="manualStartTimer(timer)">Manual Start</button>
+    <button (click)="scheduleTimer(timer)">Schedule</button>
+    <button (click)="pauseTimer(timer)" [disabled]="!timer.timerInterval">Pause Timer</button>
+    <button (click)="resumeTimer(timer)" [disabled]="!timer.paused">Resume Timer</button>
+    <button (click)="resetTimer(timer)">Reset Timer</button>
+  </div>
+  <button (click)="addTimer()">+</button>
+  

@@ -1,0 +1,24 @@
+<h2>Timer</h2>
+<div *ngFor="let timer of timers; let i = index">
+    <label for="start">Start Time:</label>
+    <input type="datetime-local" id="start" [(ngModel)]="timer.startTime">
+  
+    <label for="duration-hours">Duration (HH:MM:SS):</label>
+    <input type="number" id="duration-hours" [(ngModel)]="timer.durationHours" placeholder="Hours">
+    <input type="number" id="duration-minutes" [(ngModel)]="timer.durationMinutes" placeholder="Minutes">
+    <input type="number" id="duration-seconds" [(ngModel)]="timer.durationSeconds" placeholder="Seconds">
+  
+    <button (click)="startTimer(timer)">Start Timer</button> 
+    <button (click)="scheduleTimer(timer)">Schedule Timer</button> 
+    <button (click)="pauseTimer(timer)" [disabled]="!timer.timerRunning">Pause Timer</button>
+    <button (click)="resumeTimer(timer)" [disabled]="timer.timerRunning">Resume Timer</button>
+    <button (click)="resetTimer(timer)">Reset Timer</button>
+    <button (click)="linking(i, timer)"  *ngIf="!timer.link" >Link</button>
+    <button (click)="unlinking(i ,timer)" *ngIf="timer.link">UnLink</button>
+    <button (click)="deleteTimer(i)">Delete Timer</button>
+
+    <p [ngStyle]="{'color': timer.timerStyle}">
+      Remaining Time: {{ formatTime(timer.remainingTime) }}
+    </p>
+  </div>
+  <button (click)="addTimer()">+ Add Timer</button>
